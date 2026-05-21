@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.5">
+    <title>InstaCar - La tua prossima auto è qui</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">InstaCar</a>
+        <nav class="navigation">
+            <div id="user-logged" style="display: none; align-items: center; gap: 60px;">
+                <a href="vendita.html">Vendi</a>
+                <a href="tutteLeChat.html">Le mie chat</a>
+                <a href="miei-annunci.html">I miei annunci</a>
+                <button id="btn-logout" class="btn-logout-style">Logout</button>
+            </div>
+            <div id="auth-section" class="header-right">
+                <button class="btnLogin-popup">Login</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="hero-section">
+        <div class="search-box-glass">
+            <h1>BENVENUTO SU INSTACAR!</h1>
+            <p>La tua prossima auto è qui. Scopri, Contatta, Guida.</p>
+            
+            <div class="search-grid">
+                <div class="search-field">
+                    <label>Marca</label>
+                    <select id="home-marca" class="custom-input">
+                        <option value="">Tutte le marche</option>
+                        </select>
+                </div>
+                <div class="search-field">
+                    <label>Modello</label>
+                    <select id="home-modello" class="custom-input">
+                        <option value="">Tutti i modelli</option>
+                        </select>
+                </div>
+                <div class="search-field">
+                    <label>Prezzo massimo</label>
+                    <select id="home-prezzo" class="custom-input">
+                        <option value="">Qualsiasi prezzo</option>
+                        <option value="1000">Fino a 1.000 €</option>
+                        <option value="5000">Fino a 5.000 €</option>
+                        <option value="10000">Fino a 10.000 €</option>
+                        <option value="15000">Fino a 15.000 €</option>
+                        <option value="20000">Fino a 20.000 €</option>
+                        <option value="30000">Fino a 30.000 €</option>
+                        <option value="50000">Fino a 50.000 €</option>
+                        <option value="100000">Fino a 100.000 €</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="btn-cerca-home" class="btn-counter">Caricamento...</button>
+        </div>
+    </main>
+
+    <div class="wrapper">
+        <span class="icon-close"><ion-icon name="close"></ion-icon></span>
+        <div class="form-box login">
+            <h2>Accedi</h2>
+            <form>
+                <div class="input-box">
+                    <input type="email" id="email-login" required><label>Email</label>
+                    <span class="icon"><ion-icon name="mail"></ion-icon></span>
+                </div>
+                <div class="input-box">
+                    <input type="password" id="pass-login" required><label>Password</label>
+                    <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+                </div>
+                <button type="button" id="btn-login-submit" class="btn-submit">Login</button>
+                <div class="login-register">
+                    <p>Non hai un account? <a href="#" class="register-link">Registrati</a></p>
+                </div>
+            </form>
+        </div>
+        <div class="form-box register">
+            <h2>Registrati</h2>
+            <form>
+                <div class="input-box">
+                    <input type="email" id="email-reg" required><label>Email</label>
+                    <span class="icon"><ion-icon name="mail"></ion-icon></span>
+                </div>
+                <div class="input-box">
+                    <input type="password" id="pass-reg" required><label>Password</label>
+                    <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+                </div>
+                <button type="button" id="btn-reg-submit" class="btn-submit">Crea Account</button>
+                <div class="login-register">
+                    <p>Sei già registrato? <a href="#" class="login-link">Accedi</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="auth.js"></script>
+    <script type="module">
+    import { db } from './firebase-config.js';
+    import { collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+    const selMarca = document.getElementById('home-marca');
+    const selModello = document.getElementById('home-modello');
+    const inputPrezzo = document.getElementById('home-prezzo');
+    const btnCerca = document.getElementById('btn-cerca-home');
+
+    let tuttiAnnunci = [];
+
+    selModello.disabled = true;
+
+    onSnapshot(collection(db, "annunci"), (snapshot) => {
+        tuttiAnnunci = [];
+        const marcheSet = new Set();
+        
+        snapshot.forEach(doc => {
+            const auto = doc.data();
+            tuttiAnnunci.push(auto);
+            if (auto.marca) marcheSet.add(auto.marca.trim());
+        });
+
+        selMarca.innerHTML = '<option value="">Tutte le marche</option>';
+        Array.from(marcheSet).sort().forEach(m => {
+            const opt = document.createElement('option');
+            opt.value = m; opt.innerText = m;
+            selMarca.appendChild(opt);
+        });
+        aggiornaContatore();
+    });
+
+    selMarca.addEventListener('change', () => {
+        const marcaScelta = selMarca.value;
+        selModello.innerHTML = '<option value="">Tutti i modelli</option>';
+        
+        if (marcaScelta) {
+            selModello.disabled = false;
+            const modelliFiltrati = new Set();
+            tuttiAnnunci.forEach(auto => {
+                if (auto.marca === marcaScelta && auto.modello) {
+                    modelliFiltrati.add(auto.modello.trim());
+                }
+            });
+            Array.from(modelliFiltrati).sort().forEach(mod => {
+                const opt = document.createElement('option');
+                opt.value = mod; opt.innerText = mod;
+                selModello.appendChild(opt);
+            });
+        } else {
+            selModello.disabled = true;
+        }
+        aggiornaContatore();
+    });
+
+    function aggiornaContatore() {
+        const marca = selMarca.value.toLowerCase();
+        const modello = selModello.value.toLowerCase();
+        const prezzoMax = parseFloat(inputPrezzo.value) || Infinity;
+
+        const filtrati = tuttiAnnunci.filter(auto => {
+            const mMarca = marca === "" || (auto.marca && auto.marca.toLowerCase() === marca);
+            const mModello = modello === "" || (auto.modello && auto.modello.toLowerCase() === modello);
+            const mPrezzo = (parseFloat(auto.prezzo) || 0) <= prezzoMax;
+            return mMarca && mModello && mPrezzo;
+        });
+
+        btnCerca.innerText = `Mostra ${filtrati.length} Risultati`;
+    }
+
+    selModello.addEventListener('change', aggiornaContatore);
+    inputPrezzo.addEventListener('change', aggiornaContatore);
+
+    btnCerca.addEventListener('click', () => {
+        const params = new URLSearchParams();
+        if(selMarca.value) params.append('marca', selMarca.value);
+        if(selModello.value) params.append('modello', selModello.value);
+        if(inputPrezzo.value) params.append('prezzo', inputPrezzo.value);
+        window.location.href = `annunci.html?${params.toString()}`;
+    });
+</script>
+    <script>
+        const wrapper = document.querySelector('.wrapper');
+        const loginLink = document.querySelector('.login-link');
+        const registerLink = document.querySelector('.register-link');
+        const btnPopup = document.querySelector('.btnLogin-popup');
+        const iconClose = document.querySelector('.icon-close');
+
+        if(registerLink) registerLink.onclick = () => wrapper.classList.add('active');
+        if(loginLink) loginLink.onclick = () => wrapper.classList.remove('active');
+        if(btnPopup) btnPopup.onclick = () => wrapper.classList.add('active-popup');
+        if(iconClose) iconClose.onclick = () => {
+            wrapper.classList.remove('active-popup');
+            wrapper.classList.remove('active');
+        };
+    </script>
+</body>
+</html>

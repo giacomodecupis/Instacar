@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.7">
+    <title>Vendi Auto - InstaCar</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .form-vendita {
+            max-width: 700px; margin: 100px auto 60px; padding: 30px;
+            border: 1px solid #222; border-radius: 12px; background: #111;
+        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .full-width { grid-column: span 2; }
+        .form-group { display: flex; flex-direction: column; text-align: left; }
+        .form-group label { font-size: 0.85em; color: cyan; margin-bottom: 5px; font-weight: 500; }
+        .gallery-container { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+        .gallery-container img { width: 90px; height: 65px; object-fit: cover; border-radius: 4px; border: 1px solid cyan; }
+    </style>
+</head>
+<body class="internal-page">
+
+    <header>
+        <a href="index.html" class="logo">InstaCar</a>
+        <div class="header-right">
+            <div class="navigation">
+                <a href="tutteLeChat.html">Le mie chat</a>
+                <a href="miei-annunci.html">I miei annunci</a>
+            </div>
+            <span class="page-indicator">Vendi Auto</span>
+        </div>
+    </header>
+
+    <main>
+        <form class="form-vendita" id="car-form">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Marca *</label>
+                    <input type="text" id="marca" placeholder="es. BMW" class="custom-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Modello *</label>
+                    <input type="text" id="modello" placeholder="es. Serie 1" class="custom-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Prezzo (€) *</label>
+                    <input type="number" id="prezzo" placeholder="es. 15000" min="0" class="custom-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Chilometri (Km) *</label>
+                    <input type="number" id="km" placeholder="es. 85000" min="0" class="custom-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Anno di Immatricolazione *</label>
+                    <input type="number" id="anno" placeholder="es. 2019" min="1930" class="custom-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Numero Proprietari *</label>
+                    <input type="number" id="proprietari" placeholder="es. 1" min="1" class="custom-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Cambio *</label>
+                    <select id="cambio" class="custom-input" required>
+                        <option value="" disabled selected>Seleziona tipo</option>
+                        <option value="Manuale">Manuale</option>
+                        <option value="Automatico">Automatico</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Alimentazione *</label>
+                    <select id="carburante" class="custom-input" required>
+                        <option value="" disabled selected>Seleziona tipo</option>
+                        <option value="Benzina">Benzina</option>
+                        <option value="Diesel">Diesel</option>
+                        <option value="Elettrica">Elettrica</option>
+                        <option value="Ibrida">Ibrida</option>
+                        <option value="GPL">GPL</option>
+                        <option value="Metano">Metano</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Potenza (kW) *<span id="cv-preview" style="color: cyan; margin-left: 5px; font-weight: normal;"></span></label>
+                    <input type="number" id="potenza" placeholder="es. 81" min="1" class="custom-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Recapito *</label>
+                    <input type="text" id="contatto" placeholder="Inserire Email" class="custom-input" required>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label>Descrizione</label>
+                    <textarea id="descrizione" placeholder="Condizioni generali, stato della manutenzione, optionals principali..." class="custom-input"></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Galleria Fotografica</label>
+                    <input type="file" id="foto" accept="image/*" multiple class="custom-input" style="padding: 10px; cursor: pointer;">
+                    <div id="preview-area" class="gallery-container"></div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-pubblica" style="width: 100%; margin-top: 25px; font-size: 1.05em;">Pubblica Annuncio</button>
+        </form>
+    </main>
+
+    <script type="module" src="vendita.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.5">
+    <title>Dettagli - InstaCar</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dettaglio-container {
+            max-width: 800px; margin: 100px auto 60px; background: #111;
+            border-radius: 12px; padding: 30px; border: 1px solid #222; text-align: left;
+        }
+        .carousel-wrapper { position: relative; width: 100%; height: 400px; background: #050505; border-radius: 8px; overflow: hidden; }
+        .carousel-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .carousel-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(0,0,0,0.7); color: white; border: none;
+            padding: 12px 18px; font-size: 1.2em; cursor: pointer; border-radius: 6px; transition: 0.2s;
+        }
+        .carousel-btn:hover { background: cyan; color: black; }
+        #prev-img { left: 15px; } #next-img { right: 15px; }
+        #contatore-img { text-align: center; margin-top: 10px; font-size: 0.85em; color: gray; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">InstaCar</a>
+        <div class="header-right">
+            <div class="navigation">
+                <a href="vendita.html">Vendi</a>
+                <a href="tutteLeChat.html">Le mie chat</a>
+                <a href="miei-annunci.html">I miei annunci</a>
+            </div>
+            <span class="page-indicator">Scheda Tecnica</span>
+        </div>
+    </header>
+
+    <a href="annunci.html" class="btn-back-global">← Torna agli annunci</a>
+
+    <main class="dettaglio-container">
+        <div id="contenitore-immagini"></div>
+        
+        <div id="info-testo" style="margin-top: 25px;">
+            <h1 id="marca-modello" style="font-size: 2em; font-weight: 700;"></h1>
+            <p id="prezzo-auto" style="color: cyan; font-size: 1.6em; font-weight: 700; margin-top: 5px;"></p>
+            
+            <div class="specs-grid">
+                <div class="spec-box"><span class="spec-label">Anno</span><span class="spec-val" id="val-anno">-</span></div>
+                <div class="spec-box"><span class="spec-label">Chilometri</span><span class="spec-val" id="val-km">-</span></div>
+                <div class="spec-box"><span class="spec-label">Cambio</span><span class="spec-val" id="val-cambio">-</span></div>
+                <div class="spec-box"><span class="spec-label">Alimentazione</span><span class="spec-val" id="val-carb">-</span></div>
+                <div class="spec-box"><span class="spec-label">Proprietari</span><span class="spec-val" id="val-prop">-</span></div>
+                <div class="spec-box"><span class="spec-label">Potenza</span><span class="spec-val" id="val-potenza">-</span></div>
+            </div>
+
+            <hr style="border: none; border-top: 1px solid #222; margin: 20px 0;">
+            
+            <h3 style="color: cyan; margin-bottom: 10px; font-size: 1.1em;">Descrizione</h3>
+            <p id="descrizione-auto" style="line-height: 1.6; color: #bbb; white-space: pre-line; font-size: 0.95em;"></p>
+            
+            <div id="contatto-box" style="margin-top: 25px; padding: 15px 20px; background: #161616; border-radius: 8px; border-left: 3px solid cyan; display:flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap:15px;">
+                <div>
+                    <span style="font-size:0.8em; color:gray; display:block;">Contatta l'inserzionista</span>
+                    <strong id="email-venditore" style="font-size: 1.05em;"></strong>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="auto.js"></script>
+</body>
+</html>

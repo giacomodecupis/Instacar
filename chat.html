@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.75">
+    <title>Chat - InstaCar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="internal-page">
+
+    <header>
+        <a href="index.html" class="logo">InstaCar</a>
+        <div class="header-right">
+            <div class="navigation">
+                <a href="vendita.html">Vendi</a>
+                <a href="miei-annunci.html">I miei annunci</a>
+            </div>
+            <span class="page-indicator">Chat Privata</span>
+        </div>
+    </header>
+
+    <a href="tutteLeChat.html" class="btn-back-global">← Tutte le Chat</a>
+
+    <main class="chat-main-container">
+        <div id="header-annuncio-chat" class="mini-annuncio-header" style="justify-content: flex-start;">
+            <div id="dettagli-mini-annuncio" style="display: flex; align-items: center; gap: 15px;">
+                </div>
+        </div>
+
+        <div id="chat-box"></div>
+
+        <form id="form-messaggio">
+            <input type="text" id="testo-msg" placeholder="Scrivi un messaggio..." required autocomplete="off">
+            <button type="submit" class="btn-pubblica">Invia</button>
+        </form>
+    </main>
+
+    <script type="module" src="chat.js"></script>
+</body>
+</html>
